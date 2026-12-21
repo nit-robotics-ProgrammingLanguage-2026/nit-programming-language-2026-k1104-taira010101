@@ -1,31 +1,32 @@
 #include <stdio.h>
 
-void f(int *x, int *y)
+static void swap_values(int *left, int *right)
 {
-    int t = *x;
-    *x = *y;
-    *y = t;
+    int temporary = *left;
+    *left = *right;
+    *right = temporary;
 }
 
 int main(void)
 {
-    int n, a[100], i, j, k;
-    if (scanf("%d", &n) != 1) return 0;
-    for (i = 0; i < n; i++) scanf("%d", &a[i]);
-    for (i = 0; i < n - 1; i++)
-    {
-        k = i;
-        for (j = i + 1; j < n; j++)
-        {
-            if (a[j] < a[k]) k = j;
+    int count;
+    int values[100];
+    if (scanf("%d", &count) != 1 || count < 0 || count > 100) return 0;
+    for (int index = 0; index < count; index++) {
+        if (scanf("%d", &values[index]) != 1) return 0;
+    }
+    /* 未整列部分の最小値を探し、先頭要素と入れ替える選択ソート。 */
+    for (int start = 0; start < count - 1; start++) {
+        int minimum_index = start;
+        for (int index = start + 1; index < count; index++) {
+            if (values[index] < values[minimum_index]) minimum_index = index;
         }
-        if (k != i) f(&a[i], &a[k]);
+        if (minimum_index != start) swap_values(&values[start], &values[minimum_index]);
     }
-    for (i = 0; i < n; i++)
-    {
-        printf("%d", a[i]);
-        if (i < n - 1) printf(" ");
+    /* 要素の間だけ空白を入れ、昇順の整数列を表示する。 */
+    for (int index = 0; index < count; index++) {
+        if (index > 0) printf(" ");
+        printf("%d", values[index]);
     }
-    printf("\n");
     return 0;
 }
